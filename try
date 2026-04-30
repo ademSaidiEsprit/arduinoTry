@@ -1,0 +1,24 @@
+const int xPin = 34;   
+const int yPin = 35;   
+const int swPin = 25;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(swPin, INPUT_PULLUP);
+}
+
+void loop() {
+  int xValue = analogRead(xPin);
+  int yValue = analogRead(yPin);
+
+  if (yValue > 3500) Serial.println("UP");
+  else if (yValue < 500) Serial.println("DOWN");
+
+  if (xValue > 3500) Serial.println("RIGHT");
+  else if (xValue < 500) Serial.println("LEFT");
+
+  if (digitalRead(swPin) == LOW)
+    Serial.println("JOYSTICK PRESSED");
+
+  delay(300);
+}
